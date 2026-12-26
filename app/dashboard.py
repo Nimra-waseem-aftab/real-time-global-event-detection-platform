@@ -29,6 +29,11 @@ from pymongo import MongoClient
 from common import (FMT, MONGO, cluster_headlines, fetch_events,
                     fetch_headlines, spike_alerts, trending_terms)
 
+try:  # Streamlit Cloud: MONGO_URI secret (e.g. MongoDB Atlas) enables PIPELINE mode
+    MONGO = st.secrets.get("MONGO_URI", MONGO)
+except Exception:
+    pass
+
 st.set_page_config("WORLDINTEL — Global News Intelligence", layout="wide",
                    initial_sidebar_state="collapsed")
 
