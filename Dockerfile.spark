@@ -1,0 +1,3 @@
+FROM quay.io/jupyter/pyspark-notebook:spark-3.5.0
+# Extra libraries for the stream job and the demo notebook (Kafka + MongoDB).
+RUN pip install --no-cache-dir "pymongo>=4.10,<5" "requests>=2.32,<3" "kafka-python-ng>=2.2,<3"
